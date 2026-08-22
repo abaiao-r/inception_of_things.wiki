@@ -44,11 +44,11 @@ VirtualBox (or another "provider").
 ```
 Your laptop
 ┌──────────────────────────────────────────────┐
-│  VirtualBox (the "provider")                   │
-│  ┌───────────────┐      ┌───────────────┐      │
-│  │   VM: loginS   │      │  VM: loginSW  │      │
-│  │ 192.168.56.110 │      │192.168.56.111 │      │
-│  └───────────────┘      └───────────────┘      │
+│  VirtualBox (the "provider")                 │
+│  ┌───────────────┐      ┌───────────────┐    │
+│  │   VM: loginS  │      │  VM: loginSW  │    │
+│  │ 192.168.56.110│      │192.168.56.111 │    │
+│  └───────────────┘      └───────────────┘    │
 └──────────────────────────────────────────────┘
 ```
 
@@ -95,10 +95,10 @@ within seconds.
 
 ```
  You                 GitHub repo              Argo CD (in cluster)         dev namespace
-┌─────┐   git push   ┌───────────┐   polls    ┌───────────────┐   applies  ┌─────────────┐
-│ edit│ ───────────► │deployment │◄────────── │  watches repo  │ ─────────►│ Pod v1 → v2 │
-│ yaml│               │  .yaml    │             │  for changes   │           └─────────────┘
-└─────┘               └───────────┘             └───────────────┘
+┌─────┐   git push   ┌───────────┐   polls    ┌───────────────┐   applies ┌─────────────┐
+│ edit│ ───────────► │deployment │◄────────── │  watches repo │ ─────────►│ Pod v1 → v2 │
+│ yaml│              │  .yaml    │            │  for changes  │           └─────────────┘
+└─────┘              └───────────┘            └───────────────┘
 ```
 
 You are NOT running `kubectl apply` yourself in Part 3 — that's the entire
@@ -120,9 +120,9 @@ this project.
 ```
         192.168.56.110                    192.168.56.111
       ┌──────────────────┐              ┌──────────────────┐
-      │   VM: <login>S    │   cluster    │  VM: <login>SW    │
-      │  K3s SERVER mode   │◄───────────►│  K3s AGENT mode    │
-      │  (control plane)   │   network    │  (worker node)     │
+      │   VM: <login>S   │   cluster    │  VM: <login>SW   │
+      │  K3s SERVER mode │◄───────────► │  K3s AGENT mode  │
+      │  (control plane) │   network    │  (worker node)   │
       └──────────────────┘              └──────────────────┘
         passwordless SSH                   passwordless SSH
 ```
@@ -150,11 +150,11 @@ Requirements checklist:
                         │
                         ▼
                  ┌─────────────┐
-   request       │   Ingress    │   Host: app1.com ──► app1 (1 replica)
-  Host: app1.com │  (traefik,   │   Host: app2.com ──► app2 (3 replicas)
-  ─────────────► │  bundled     │   anything else  ──► app3 (default)
-                  │  with K3s)   │
-                  └─────────────┘
+   request       │   Ingress   │   Host: app1.com ──► app1 (1 replica)
+  Host: app1.com │  (traefik,  │   Host: app2.com ──► app2 (3 replicas)
+  ─────────────► │  bundled    │   anything else  ──► app3 (default)
+                 │  with K3s)  │
+                 └─────────────┘
 ```
 
 - Test with `curl -H "Host: app1.com" http://192.168.56.110` (or edit
@@ -173,19 +173,19 @@ auto-deploying an app from a **public** GitHub repo (this one!).
 
 ```
 ┌─────────────────────────── K3d cluster (Docker containers) ───────────────────────────┐
-│                                                                                          │
-│   namespace: argocd                          namespace: dev                            │
-│   ┌───────────────────┐    watches repo      ┌────────────────────────┐                │
-│   │      Argo CD        │ ───────────────────►│  wil42/playground Pod   │                │
-│   │  (deploys/syncs)     │   auto-applies       │  image tag: v1 or v2    │                │
-│   └───────────────────┘                       └────────────────────────┘                │
-└──────────────────────────────────────────────────────────────────────────────────────────┘
+│                                                                                       │
+│   namespace: argocd                          namespace: dev                           │
+│   ┌───────────────────┐    watches repo     ┌────────────────────────┐                │
+│   │      Argo CD      │ ───────────────────►│  wil42/playground Pod  │                │
+│   │  (deploys/syncs)  │   auto-applies      │  image tag: v1 or v2   │                │
+│   └───────────────────┘                     └────────────────────────┘                │
+└───────────────────────────────────────────────────────────────────────────────────────┘
                      ▲
                      │ polls for changes
               ┌──────┴───────┐
               │ this GitHub  │
               │  repository  │
-              │ (public!)     │
+              │ (public!)    │
               └──────────────┘
 ```
 
@@ -215,10 +215,10 @@ the same cluster from Part 3, without breaking anything from Part 3.
 ```
    Part 3 cluster (K3d)
    ┌───────────────────────────────────────────────┐
-   │  argocd ns   dev ns   gitlab ns (NEW — bonus)   │
-   │  ┌──────┐   ┌──────┐  ┌──────────────────────┐  │
-   │  │ArgoCD│   │ app  │  │  GitLab instance      │  │
-   │  └──────┘   └──────┘  └──────────────────────┘  │
+   │  argocd ns   dev ns   gitlab ns (NEW — bonus) │
+   │  ┌──────┐   ┌──────┐  ┌──────────────────────┐│
+   │  │ArgoCD│   │ app  │  │  GitLab instance     ││
+   │  └──────┘   └──────┘  └──────────────────────┘│
    └───────────────────────────────────────────────┘
 ```
 
