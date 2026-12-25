@@ -2,6 +2,21 @@
 
 **Goal:** one VM, one K3s server, 3 tiny web apps routed by the `Host` header.
 
+Status: **in progress**. Merged so far: (1) the one-VM `p2/Vagrantfile` and
+K3s server install (PR #33), (2) the `app1` Deployment and Service (PR #34).
+Still open: `app2` with 3 replicas (#13), `app3` as default backend (#14), and
+the Ingress with host-based routing (#15).
+
+What exists today:
+
+- `p2/Vagrantfile`: one Debian VM `pedgoncaS` at `192.168.56.110`.
+- `p2/scripts/setup.sh`: installs K3s, waits for the node to be Ready, then
+  applies every manifest in `p2/confs/` (shared into the VM as `/vagrant/confs`).
+- `p2/confs/app1-deployment.yaml` and `app1-service.yaml`: `app1` runs the
+  `hashicorp/http-echo` image on port 5678, exposed by a ClusterIP Service on
+  port 80.
+
+
 ```
                  192.168.56.110  (<login>S)
                         │

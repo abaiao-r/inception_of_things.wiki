@@ -8,7 +8,8 @@ Welcome! This wiki hosts the team's project documentation.
   here if anything is new to you.
 - [Part 1 — K3s and Vagrant](Part-1-K3s-and-Vagrant) — 2 VMs, K3s server +
   agent (done).
-- [Part 2 — Ingress](Part-2-Ingress) — 1 VM, 3 apps behind an Ingress.
+- [Part 2 — Ingress](Part-2-Ingress) — 1 VM, 3 apps behind an Ingress
+  (in progress: app1 done).
 - [Part 3 — K3d and Argo CD](Part-3-K3d-and-ArgoCD) — GitOps deployment.
 - [Bonus — GitLab](Bonus-Gitlab) — GitLab inside the Part 3 cluster.
 - [Repo Layout](Repo-Layout) — mandatory folder structure.
